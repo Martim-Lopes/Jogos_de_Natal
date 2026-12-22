@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Natal – Administrador</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+  <header>
+    <h1>Jogos de Natal</h1>
+    <span id="now"></span>
+    <span id="st" class="status"><span class="status-dot"></span><span>a ligar…</span></span>
+    <a href="/tv" target="_blank" rel="noopener"><button type="button" class="gold">Abrir ecrã da TV</button></a>
+  </header>
+
+  <div id="merr" role="alert">
+    <span id="merr-txt"></span>
+    <button type="button" id="merr-x">Fechar</button>
+  </div>
+
+  <nav class="tabs" id="tabs" aria-label="Secções do painel"></nav>
+  <main id="main"></main>
+
+  <script src="/shared.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

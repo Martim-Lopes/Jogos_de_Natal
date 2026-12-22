@@ -1,0 +1,11 @@
+services:
+  natal:
+    build: .
+    restart: unless-stopped
+    ports: ["8085:3000"]
+    # Opcional: se abrires a TV em localhost ou atrás de proxy, descomenta e põe o IP da rede:
+    # environment:
+    #   - PUBLIC_URL=http://192.168.1.50:8085
+    volumes:
+      - ./data:/data
+      - ./musica:/musica

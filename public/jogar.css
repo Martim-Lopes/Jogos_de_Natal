@@ -1,0 +1,302 @@
+/* ---------- Estrutura base (mobile) ---------- */
+body {
+  background-color: var(--bg);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 16px max(20px, env(safe-area-inset-bottom));
+}
+
+.wrap {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Cabeçalho e aviso de ligação ---------- */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.top h1 {
+  font-size: 1.45rem;
+  color: var(--gold);
+  margin: 0;
+}
+
+.me {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: 0.88rem;
+  padding: 0.28em 0.75em;
+  border-radius: 999px;
+  background: rgba(251, 243, 228, 0.09);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.me .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.conn-warn {
+  display: none;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(214, 61, 71, 0.2);
+  border: 1px solid var(--red);
+  color: #ffd0d3;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.conn-warn.on {
+  display: block;
+}
+
+/* ---------- Cartões e ecrã de entrada ---------- */
+.card {
+  background: rgba(20, 51, 42, 0.82);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.card h2 {
+  font-size: 1.6rem;
+  color: var(--gold);
+  margin: 0 0 0.35em;
+}
+
+label {
+  display: block;
+  margin: 14px 0 6px;
+  color: var(--mut);
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.teams-pick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.tp {
+  border-radius: 12px;
+  justify-content: flex-start;
+  padding: 0.55em 0.8em;
+  min-height: 2.8em;
+  font-size: 0.95rem;
+  background: var(--dark);
+  border: 1px solid var(--line-strong);
+}
+
+.tp .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--c);
+  flex-shrink: 0;
+}
+
+.tp.sel {
+  border-color: var(--c);
+  background: color-mix(in srgb, var(--c) 22%, var(--dark));
+  font-weight: 700;
+}
+
+.btn-full {
+  width: 100%;
+  min-height: 3em;
+  font-size: 1.05rem;
+}
+
+/* ---------- Ecrã de espera ---------- */
+.wait {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.5em;
+  padding: 28px 18px;
+}
+
+.wait h2 {
+  font-size: 1.7rem;
+  color: var(--gold);
+  margin: 0;
+}
+
+.wait p {
+  color: var(--mut);
+  margin: 0;
+  max-width: 28ch;
+}
+
+/* ---------- Barra de tempo e opções do quiz ---------- */
+.qbar {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(251, 243, 228, 0.14);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.qbar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--gold);
+  border-radius: 999px;
+  transform-origin: left center;
+  transform: scaleX(1);
+  transition: transform 200ms linear, background-color 180ms ease;
+}
+
+.qbar.hot i {
+  background: var(--red);
+}
+
+.qmeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.92rem;
+  color: var(--mut);
+  margin-bottom: 10px;
+}
+
+.qmeta b {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.opts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  flex: 1;
+}
+
+.opt {
+  touch-action: manipulation;
+  min-height: 4.4em;
+  border-radius: 14px;
+  padding: 0.8em 1em;
+  border: 2px solid transparent;
+  background: var(--qc);
+  color: #fff;
+  font-size: 1.12rem;
+  font-weight: 700;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 0.75em;
+  transition:
+    transform 150ms var(--ease-out),
+    border-color 160ms ease,
+    opacity 200ms ease;
+}
+
+.opt:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .opt:hover {
+    background: var(--qc);
+    border-color: rgba(255, 255, 255, 0.65);
+    filter: brightness(1.06);
+  }
+}
+
+.opt .ico {
+  width: 1.45em;
+  height: 1.45em;
+  opacity: 0.92;
+}
+
+.opt.picked {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px var(--gold), 0 10px 24px rgba(3, 12, 9, 0.4);
+}
+
+.opt.dim {
+  opacity: 0.42;
+}
+
+.opt.right {
+  border-color: #fff;
+  box-shadow: 0 0 0 3px var(--ok);
+}
+
+/* ---------- Resultado e rodapé ---------- */
+.res-box {
+  text-align: center;
+  padding: 24px 18px;
+  border-radius: 18px;
+  margin-bottom: 14px;
+}
+
+.res-box.ok {
+  background: rgba(92, 214, 154, 0.16);
+  border: 1px solid var(--ok);
+}
+
+.res-box.no {
+  background: rgba(214, 61, 71, 0.16);
+  border: 1px solid var(--red);
+}
+
+.res-box h2 {
+  margin: 0 0 0.25em;
+  font-size: 1.8rem;
+}
+
+.res-box.ok h2 {
+  color: var(--ok);
+}
+
+.res-box.no h2 {
+  color: #ffb3b8;
+}
+
+.res-box p {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.02rem;
+}
+
+.switch {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.switch button {
+  min-height: 2.1em;
+  font-size: 0.86rem;
+  background: transparent;
+  border-color: var(--line);
+  color: var(--mut);
+}
